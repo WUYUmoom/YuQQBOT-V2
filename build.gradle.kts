@@ -19,7 +19,7 @@ dependencies {
 
 
     implementation(group = "org.java-websocket", name = "Java-WebSocket", version = "1.6.0")
-    implementation(group = "com.alibaba", name = "fastjson", version = "2.0.60")
+    implementation(group = "com.alibaba", name = "fastjson", version = "2.0.61")
     implementation("org.jline:jline:3.25.0")
     implementation("org.yaml:snakeyaml:2.4")
     implementation("org.slf4j:slf4j-api:1.7.36")

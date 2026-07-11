@@ -77,6 +77,7 @@ object ConfigManager {
                         } else {
                             sb.append("绑定地址：无绑定")
                         }
+                        sb.append("-------------------------------\n")
                         stringList.add(sb.toString())
                     }
                 }

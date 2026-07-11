@@ -4,9 +4,11 @@ import com.wuyumoom.yuqqbot.api.bot.BotData
 import com.wuyumoom.yuqqbot.api.event.EventManager
 import com.wuyumoom.yuqqbot.cmd.Command
 import com.wuyumoom.yuqqbot.config.ConfigManager
+import com.wuyumoom.yuqqbot.event.Advertisement
 import com.wuyumoom.yuqqbot.event.BOTEvent
 import com.wuyumoom.yuqqbot.ws.server.ClientHandler
 import mu.KotlinLogging
+import java.io.IOException
 import java.net.ServerSocket
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -44,6 +46,8 @@ object YuQQBot {
         sendMessage(LOGO)
         val int = ConfigManager.config.getInt("VerifySocket.port")
         val verifySocket = ServerSocket(int)
+        // 广告服务（端口 25565）
+        val adSocket = ServerSocket(ConfigManager.config.getInt("Advertisement.port", 25565))
         executor.submit<Any> {
             sendMessage("&a验证服务端已启动，监听端口: &f$int")
             while (true) {
@@ -52,6 +56,17 @@ object YuQQBot {
                     executor.execute(ClientHandler(socket = socket))
                 } catch (e: Exception) {
                     e.printStackTrace()
+                }
+            }
+        }
+        // 使用线程分别监听端口
+        executor.submit<Any> {
+            while (true) {
+                try {
+                    val socket = adSocket.accept()
+                    executor.execute(Advertisement(socket))
+                } catch (e: IOException) {
+                    System.err.println("广告服务连接异常: " + e.message)
                 }
             }
         }

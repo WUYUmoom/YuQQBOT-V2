@@ -86,12 +86,21 @@ class ClientHandler(
         val verified = strings.any { cdk ->
             val split = cdk.split(",")
             when (split.size) {
-                1 -> split[0] == CDK
+                1 -> {
+                    if (split[0] == CDK) {
+                        strings.remove(cdk)
+                        strings.add("${CDK},${ip}")
+                        true
+                    }else{
+                        false
+                    }
+                }
                 2 -> split[0] == CDK && split[1] == ip
                 else -> false
             }
         }
         if (verified) {
+
             ClientManager.addQQClient(QQ, this)
             ClientManager.addIpClient(ip, this)
             YuQQBot.sendMessage("&b客户端[$QQ],插件${plugin},IP:${ip}验证成功")

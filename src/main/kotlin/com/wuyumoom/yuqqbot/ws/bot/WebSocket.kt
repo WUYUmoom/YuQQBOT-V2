@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 class WebSocket(serverUri: URI, headers: HashMap<String, String>) : WebSocketClient(serverUri,headers) {
-    override fun onOpen(serverHandshake: ServerHandshake?) {
+    override fun onOpen(serverHandshake: ServerHandshake) {
         YuQQBot.sendMessage("&1机器人框架对接成功!")
     }
 
