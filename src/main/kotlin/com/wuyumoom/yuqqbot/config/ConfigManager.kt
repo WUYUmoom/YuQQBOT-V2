@@ -73,9 +73,9 @@ object ConfigManager {
                         sb.append("授权码：${split[0]}\n")
                         sb.append("绑定QQ：${QQ.removePrefix("QQ")}\n")
                         if (split.size == 2) {
-                            sb.append("绑定地址：${split[1]}")
+                            sb.append("绑定地址：${split[1]}\n")
                         } else {
-                            sb.append("绑定地址：无绑定")
+                            sb.append("绑定地址：无绑定\n")
                         }
                         sb.append("-------------------------------\n")
                         stringList.add(sb.toString())
